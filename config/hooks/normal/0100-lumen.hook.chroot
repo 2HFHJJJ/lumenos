@@ -4,3 +4,9 @@ chmod 755 /usr/local/bin/lumen-*
 apt-get clean
 rm -rf /usr/share/man/*
 update-desktop-database
+sed -i 's/^ENABLED=no/ENABLED=yes/' /etc/ufw/ufw.conf
+systemctl enable ufw
+DEBIAN_FRONTEND=noninteractive pam-auth-update --enable fprintd || echo "Run pam-auth-update to enable fingerprint"
+for f in /etc/calamares/branding/*/branding.desc; do
+  [ -f "$f" ] && sed -i -E 's/^( *(productName|shortProductName|versionedName|shortVersionedName):).*/\1 Lumen OS/' "$f"
+done

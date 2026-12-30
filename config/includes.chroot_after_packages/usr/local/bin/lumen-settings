@@ -9,4 +9,5 @@ case $(printf '%s\n' Network Displays Sound Bluetooth "Task manager" Disks "Soft
   "Software update") exec foot -e sh -c 'sudo apt update && sudo apt full-upgrade; echo "Press Enter to close"; read -r _' ;;
   "Virus scan") exec lumen-scan ;;
   "Mac support") exec lumen-mac-setup ;;
+  Security) exec lumen-security ;;
 esac

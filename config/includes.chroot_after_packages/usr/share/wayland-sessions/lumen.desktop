@@ -1,0 +1,4 @@
+[Desktop Entry]
+Name=Lumen
+Exec=/usr/local/bin/lumen-session
+Type=Application

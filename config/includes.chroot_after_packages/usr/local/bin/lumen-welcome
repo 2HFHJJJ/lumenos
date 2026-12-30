@@ -1,0 +1,44 @@
+#!/usr/bin/python3
+import subprocess, gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, Gdk
+
+CSS = b"""
+window { background-image: url('/usr/share/backgrounds/lumen.svg'); background-size: cover; }
+#card { background-color: rgba(12,32,36,0.92); color: #f4f7f5; border-radius: 22px; padding: 44px 56px; }
+#title { font-family: Inter; font-size: 34px; font-weight: 600; color: #ffc46b; }
+button { background-image: none; background-color: #2b4a4e; color: #f4f7f5; border: none; border-radius: 12px; padding: 12px 28px; box-shadow: none; text-shadow: none; }
+button label { color: inherit; }
+#primary { background-color: #ffc46b; color: #0c2024; }
+"""
+style = Gtk.CssProvider()
+style.load_from_data(CSS)
+Gtk.StyleContext.add_provider_for_screen(Gdk.Screen.get_default(), style, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+window = Gtk.Window(title="Welcome to Lumen")
+window.connect("destroy", Gtk.main_quit)
+window.fullscreen()
+card = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=18, name="card",
+               halign=Gtk.Align.CENTER, valign=Gtk.Align.CENTER)
+window.add(card)
+live = "boot=live" in open("/proc/cmdline").read()
+card.add(Gtk.Label(label="Welcome to Lumen", name="title"))
+text = ("You are trying Lumen. The temporary password is “live”.\n"
+        "Install it to choose your own name and password.") if live else "You’re all set."
+card.add(Gtk.Label(label=text, justify=Gtk.Justification.CENTER))
+
+def button(label, command=None, name=None):
+    b = Gtk.Button(label=label)
+    if name:
+        b.set_name(name)
+    def clicked(_):
+        if command:
+            subprocess.Popen(command)
+        window.destroy()
+    b.connect("clicked", clicked)
+    card.add(b)
+
+if live:
+    button("Install Lumen", ["lumen-install"], "primary")
+button("Try it first" if live else "Start")
+window.show_all()
+Gtk.main()

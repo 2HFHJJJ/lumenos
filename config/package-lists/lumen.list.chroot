@@ -11,3 +11,5 @@ firefox-esr claws-mail mousepad ristretto mpv audacious atril qalculate-gtk gsim
 gnome-disk-utility xfce4-taskmanager
 calamares calamares-settings-debian efibootmgr
 clamav clamav-freshclam 7zip desktop-file-utils xfconf
+fprintd libpam-fprintd ufw apparmor apparmor-profiles unattended-upgrades libpam-pwquality cryptsetup cryptsetup-initramfs
+python3-gi gir1.2-gtk-3.0

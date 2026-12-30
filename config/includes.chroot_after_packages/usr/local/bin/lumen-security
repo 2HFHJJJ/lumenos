@@ -1,0 +1,24 @@
+#!/bin/sh
+[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -e env LUMEN_IN_TERM=1 "$0"
+face() {
+  if ! command -v irlume >/dev/null; then
+    echo "Face unlock uses irlume, a third-party add-on. It is for convenience."
+    p=$(ls "$HOME"/Downloads/irlume_*.deb 2>/dev/null | tail -n 1)
+    if [ -z "$p" ]; then
+      echo "Save the Debian .deb to Downloads, then choose this again."
+      setsid -f firefox-esr https://github.com/archledger/irlume/releases/latest >/dev/null 2>&1
+      return
+    fi
+    sudo apt update && sudo apt install -y "$p" || return
+  fi
+  irlume tui
+}
+echo "1) Add fingerprint  2) Face unlock  3) Change password  4) Firewall status"
+read -r c
+case $c in
+  1) fprintd-enroll ;;
+  2) face ;;
+  3) passwd ;;
+  4) sudo ufw status verbose ;;
+esac
+echo "Press Enter to close"; read -r _

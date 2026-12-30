@@ -1,0 +1,6 @@
+#!/bin/sh
+# Virtual machines often lack usable 3D, so draw in software there.
+if systemd-detect-virt -q; then
+  export WLR_RENDERER=pixman WLR_NO_HARDWARE_CURSORS=1
+fi
+exec labwc > "$HOME/.lumen-session.log" 2>&1
