@@ -1,0 +1,10 @@
+#!/bin/sh
+case $(printf '%s\n' "About Lumen" Settings "Lock screen" Sleep Restart "Shut down" "Log out" | fuzzel --dmenu --lines 7) in
+  "About Lumen") notify-send "Lumen OS 0.1" "Debian 13 base. $(free -h | awk '/Mem:/{print $3" of "$2" memory in use"}')" ;;
+  Settings) lumen-settings ;;
+  "Lock screen") swaylock -f -c 10262b ;;
+  Sleep) systemctl suspend ;;
+  Restart) systemctl reboot ;;
+  "Shut down") systemctl poweroff ;;
+  "Log out") labwc --exit ;;
+esac

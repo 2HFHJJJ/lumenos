@@ -1,0 +1,8 @@
+[Default Applications]
+application/x-ms-dos-executable=lumen-open.desktop
+application/x-msdownload=lumen-open.desktop
+application/x-msdos-program=lumen-open.desktop
+application/vnd.microsoft.portable-executable=lumen-open.desktop
+application/x-msi=lumen-open.desktop
+application/x-apple-diskimage=lumen-open.desktop
+application/x-xar=lumen-open.desktop

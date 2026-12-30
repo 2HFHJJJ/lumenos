@@ -1,0 +1,4 @@
+#!/bin/sh
+mkdir -p "$HOME/Pictures"
+region=$(slurp) || exit 0
+grim -g "$region" "$HOME/Pictures/shot-$(date +%F-%H%M%S).png"

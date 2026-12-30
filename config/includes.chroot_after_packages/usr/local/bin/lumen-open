@@ -1,0 +1,37 @@
+#!/bin/sh
+# Opens Windows and Mac files after a virus check.
+[ -f "$1" ] || exit 1
+[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -e env LUMEN_IN_TERM=1 "$0" "$1"
+f=$(realpath "$1")
+pause() { echo "Press Enter to close"; read -r _; }
+ask() { printf '%s [y/N] ' "$1"; read -r a; [ "$a" = y ]; }
+low=$(printf %s "$f" | tr 'A-Z' 'a-z')
+mkdir -p "$HOME/Quarantine"
+echo "Checking for viruses..."
+s=0; clamscan -i --max-filesize=2000M --max-scansize=2000M --move="$HOME/Quarantine" "$f" || s=$?
+if [ $s = 1 ]; then echo "Threat found. Moved to Quarantine."; pause; exit 1; fi
+if [ $s != 0 ]; then ask "Virus check could not run. Open anyway?" || exit 0; fi
+case $low in
+  *.exe|*.msi)
+    if ! command -v wine >/dev/null; then
+      ask "Install Windows support now? (large download)" || exit 0
+      sudo dpkg --add-architecture i386 && sudo apt update && sudo apt install -y wine wine64 wine32:i386 || { pause; exit 1; }
+    fi
+    setsid -f wine start /unix "$f" >/dev/null 2>&1 ;;
+  *.dmg|*.pkg)
+    d=/opt/darling/bin/darling
+    [ -x $d ] || lumen-mac-setup
+    [ -x $d ] || exit 0
+    case $low in
+      *.pkg) $d shell installer -pkg "/Volumes/SystemRoot$f" -target / ;;
+      *)
+        out="${f%.*} contents"
+        z=$(command -v 7zz || command -v 7z)
+        "$z" x "$f" -o"$out"
+        app=$(find "$out" -type d -name '*.app' | head -n 1)
+        bin=$(find "$app/Contents/MacOS" -maxdepth 1 -type f 2>/dev/null | head -n 1)
+        if [ -n "$bin" ]; then chmod +x "$app"/Contents/MacOS/*; $d shell "/Volumes/SystemRoot$bin"
+        else setsid -f thunar "$out" >/dev/null 2>&1; fi ;;
+    esac
+    pause ;;
+esac

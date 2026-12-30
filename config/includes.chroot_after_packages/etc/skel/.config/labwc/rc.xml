@@ -1,0 +1,14 @@
+<?xml version="1.0"?>
+<labwc_config>
+  <core><gap>8</gap></core>
+  <theme><cornerRadius>10</cornerRadius><titlebar><layout>close,iconify,max:</layout></titlebar><font name="Inter" size="11"/></theme>
+  <keyboard>
+    <default/>
+    <keybind key="W-space"><action name="Execute" command="fuzzel"/></keybind>
+    <keybind key="W-Return"><action name="Execute" command="foot"/></keybind>
+    <keybind key="W-e"><action name="Execute" command="thunar"/></keybind>
+    <keybind key="W-q"><action name="Close"/></keybind>
+    <keybind key="W-l"><action name="Execute" command="swaylock -f -c 10262b"/></keybind>
+    <keybind key="Print"><action name="Execute" command="lumen-shot"/></keybind>
+  </keyboard>
+</labwc_config>

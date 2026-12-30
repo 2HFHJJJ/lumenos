@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=Application
+Name=Lumen Opener
+Exec=lumen-open %f
+NoDisplay=true
+MimeType=application/x-ms-dos-executable;application/x-msdownload;application/x-msdos-program;application/vnd.microsoft.portable-executable;application/x-msi;application/x-apple-diskimage;application/x-xar;

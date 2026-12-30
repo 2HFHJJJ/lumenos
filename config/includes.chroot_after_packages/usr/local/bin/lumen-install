@@ -1,0 +1,4 @@
+#!/bin/sh
+grep -q boot=live /proc/cmdline || { notify-send "Lumen OS" "Already installed."; exit 0; }
+command -v install-debian >/dev/null && exec install-debian
+exec sudo -E calamares

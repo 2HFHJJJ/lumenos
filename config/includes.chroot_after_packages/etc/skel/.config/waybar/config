@@ -1,0 +1,26 @@
+[
+ {"name": "top", "position": "top", "height": 30,
+  "modules-left": ["custom/menu", "custom/apps"],
+  "modules-right": ["tray", "network", "pulseaudio", "battery", "clock"],
+  "custom/menu": {"format": "✦ Lumen", "on-click": "lumen-menu", "tooltip": false},
+  "custom/apps": {"format": "Applications", "on-click": "fuzzel", "tooltip": false},
+  "network": {"format-wifi": "Wi-Fi {signalStrength}%", "format-ethernet": "Wired", "format-disconnected": "Offline", "on-click": "foot -e nmtui"},
+  "pulseaudio": {"format": "Volume {volume}%", "format-muted": "Muted", "on-click": "pavucontrol"},
+  "battery": {"format": "Battery {capacity}%"},
+  "clock": {"format": "{:%a %d %b  %H:%M}", "on-click": "gsimplecal"}
+ },
+ {"name": "dock", "position": "bottom", "height": 58, "margin-bottom": 8,
+  "modules-center": ["custom/files", "custom/web", "custom/mail", "custom/photos", "custom/music", "custom/text", "custom/term", "custom/settings", "custom/scan", "custom/install", "wlr/taskbar"],
+  "custom/files": {"format": " ", "on-click": "thunar", "tooltip-format": "Files"},
+  "custom/web": {"format": " ", "on-click": "firefox-esr"},
+  "custom/mail": {"format": " ", "on-click": "claws-mail"},
+  "custom/photos": {"format": " ", "on-click": "ristretto"},
+  "custom/music": {"format": " ", "on-click": "audacious"},
+  "custom/text": {"format": " ", "on-click": "mousepad"},
+  "custom/term": {"format": " ", "on-click": "foot"},
+  "custom/settings": {"format": " ", "on-click": "lumen-settings"},
+  "custom/scan": {"format": " ", "on-click": "lumen-scan", "tooltip-format": "Virus scan"},
+  "custom/install": {"format": " ", "on-click": "lumen-install", "tooltip-format": "Install Lumen"},
+  "wlr/taskbar": {"format": "{icon}", "icon-size": 30, "icon-theme": "Papirus", "tooltip-format": "{title}", "on-click": "minimize-raise"}
+ }
+]

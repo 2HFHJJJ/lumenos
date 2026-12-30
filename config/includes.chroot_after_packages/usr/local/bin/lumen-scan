@@ -1,0 +1,12 @@
+#!/bin/sh
+t=${1:-$HOME}
+[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -e env LUMEN_IN_TERM=1 "$0" "$t"
+q="$HOME/Quarantine"; mkdir -p "$q"
+echo "Scanning $t. This takes a while."
+clamscan -r -i --max-filesize=2000M --max-scansize=2000M --move="$q" --exclude-dir="^$q" "$t"
+case $? in
+  0) echo "No threats found." ;;
+  1) echo "Threats were moved to $q" ;;
+  *) echo "Scan incomplete. On first use, stay online so the virus list can download." ;;
+esac
+echo "Press Enter to close"; read -r _

@@ -1,0 +1,13 @@
+live-boot live-config live-config-systemd user-setup sudo locales ca-certificates
+firmware-linux firmware-iwlwifi firmware-realtek firmware-atheros firmware-brcm80211 firmware-sof-signed intel-microcode amd64-microcode
+dbus-user-session libpam-systemd polkitd pkexec lxpolkit systemd-zram-generator procps
+lightdm lightdm-gtk-greeter xserver-xorg xwayland libgl1-mesa-dri libegl-mesa0 libgles2
+labwc waybar swaybg swaylock swayidle fuzzel foot mako-notifier libnotify-bin grim slurp wdisplays
+network-manager network-manager-gnome wpasupplicant wireless-regdb bluez blueman
+pipewire-audio pavucontrol
+libglib2.0-bin gsettings-desktop-schemas librsvg2-common arc-theme papirus-icon-theme fonts-inter fonts-dejavu-core fonts-noto-color-emoji
+thunar thunar-volman gvfs-backends udisks2 xarchiver
+firefox-esr claws-mail mousepad ristretto mpv audacious atril qalculate-gtk gsimplecal
+gnome-disk-utility xfce4-taskmanager
+calamares calamares-settings-debian efibootmgr
+clamav clamav-freshclam 7zip desktop-file-utils xfconf

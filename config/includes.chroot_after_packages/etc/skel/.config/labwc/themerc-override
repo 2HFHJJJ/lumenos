@@ -1,0 +1,7 @@
+window.active.title.bg.color: #123238
+window.active.label.text.color: #f4f7f5
+window.active.button.unpressed.image.color: #ffc46b
+window.inactive.title.bg.color: #2a4246
+window.inactive.label.text.color: #a9bcbc
+window.inactive.button.unpressed.image.color: #7f9697
+window.label.text.justify: center
