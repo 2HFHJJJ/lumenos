@@ -1,22 +1,21 @@
-* { font-family: Inter, sans-serif; font-size: 13px; min-height: 0; border: none; border-radius: 0; }
-window#waybar { background: transparent; color: #f4f7f5; }
-window#waybar.top { background: rgba(12,32,36,0.88); }
-.top .modules-left label, .top .modules-right label { padding: 0 10px; }
-#custom-menu { color: #ffc46b; font-weight: 600; }
-.dock .modules-center { background: rgba(12,32,36,0.8); border: 1px solid rgba(255,255,255,0.14); border-radius: 18px; padding: 6px 10px; }
-#custom-files, #custom-web, #custom-mail, #custom-photos, #custom-music, #custom-text, #custom-term, #custom-settings {
-  min-width: 42px; min-height: 42px; margin: 0 4px; background-repeat: no-repeat; background-position: center; background-size: 40px 40px; }
+@import "theme.css";
+* { font-family: Inter, sans-serif; font-size: 13px; min-height: 0; border: none; border-radius: 0; box-shadow: none; }
+window#waybar { background: transparent; color: @ink; }
+window#waybar.top { background: @glass; border-bottom: 1px solid @edge; box-shadow: inset 0 1px @shine; }
+.top label { padding: 0 10px; color: @ink; }
+#custom-menu, #custom-busy { color: @accent; font-weight: 700; }
+.dock .modules-center { background: @glass; border: 1px solid @edge; box-shadow: inset 0 1px @shine; border-radius: 20px; padding: 6px 10px; }
+#custom-files,#custom-web,#custom-mail,#custom-photos,#custom-music,#custom-text,#custom-term,#custom-settings,#custom-scan,#custom-install { min-width: 46px; min-height: 46px; margin: 0 3px; border-radius: 14px; background-repeat: no-repeat; background-position: center; background-size: 42px 42px; }
+.dock label:hover { background-color: @shine; }
 #taskbar button { padding: 0 6px; border-bottom: 2px solid transparent; }
-#taskbar button.active { border-bottom-color: #ffc46b; }
-#custom-files { background-image: url("/usr/share/icons/Papirus/48x48/apps/system-file-manager.svg"); }
-#custom-web { background-image: url("/usr/share/icons/Papirus/48x48/apps/firefox-esr.svg"); }
-#custom-mail { background-image: url("/usr/share/icons/Papirus/48x48/apps/claws-mail.svg"); }
-#custom-photos { background-image: url("/usr/share/icons/Papirus/48x48/apps/multimedia-photo-viewer.svg"); }
-#custom-music { background-image: url("/usr/share/icons/Papirus/48x48/apps/multimedia-audio-player.svg"); }
-#custom-text { background-image: url("/usr/share/icons/Papirus/48x48/apps/accessories-text-editor.svg"); }
-#custom-term { background-image: url("/usr/share/icons/Papirus/48x48/apps/utilities-terminal.svg"); }
-#custom-settings { background-image: url("/usr/share/icons/Papirus/48x48/apps/preferences-system.svg"); }
-#custom-scan, #custom-install { min-width: 42px; min-height: 42px; margin: 0 4px; background-repeat: no-repeat; background-position: center; background-size: 40px 40px; }
-#custom-scan { background-image: url("/usr/share/icons/Papirus/48x48/apps/clamtk.svg"); }
-#custom-install { background-image: url("/usr/share/icons/Papirus/48x48/apps/calamares.svg"); }
-.dock label:hover { background-color: rgba(255,196,107,0.2); border-radius: 12px; }
+#taskbar button.active { border-bottom-color: @accent; }
+#custom-files { background-image: url("/usr/share/lumen/icons/files.svg"); }
+#custom-web { background-image: url("/usr/share/lumen/icons/web.svg"); }
+#custom-mail { background-image: url("/usr/share/lumen/icons/mail.svg"); }
+#custom-photos { background-image: url("/usr/share/lumen/icons/photos.svg"); }
+#custom-music { background-image: url("/usr/share/lumen/icons/music.svg"); }
+#custom-text { background-image: url("/usr/share/lumen/icons/text.svg"); }
+#custom-term { background-image: url("/usr/share/lumen/icons/term.svg"); }
+#custom-settings { background-image: url("/usr/share/lumen/icons/settings.svg"); }
+#custom-scan { background-image: url("/usr/share/lumen/icons/scan.svg"); }
+#custom-install { background-image: url("/usr/share/lumen/icons/install.svg"); }

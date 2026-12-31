@@ -1,0 +1,6 @@
+@define-color glass rgba(14,34,40,0.72);
+@define-color edge rgba(0,0,0,0.45);
+@define-color shine rgba(255,255,255,0.18);
+@define-color ink #f2f7f6;
+@define-color accent #ffc46b;
+@define-color surface #1b3138;

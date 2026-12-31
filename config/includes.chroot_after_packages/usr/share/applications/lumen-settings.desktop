@@ -1,0 +1,5 @@
+[Desktop Entry]
+Type=Application
+Name=Settings
+Exec=lumen-settings
+Icon=/usr/share/lumen/icons/settings.svg

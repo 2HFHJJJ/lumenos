@@ -1,13 +1,76 @@
-#!/bin/sh
-case $(printf '%s\n' Network Displays Sound Bluetooth "Task manager" Disks "Software update" | fuzzel --dmenu --lines 7) in
-  Network) exec foot -e nmtui ;;
-  Displays) exec wdisplays ;;
-  Sound) exec pavucontrol ;;
-  Bluetooth) exec blueman-manager ;;
-  "Task manager") exec xfce4-taskmanager ;;
-  Disks) exec gnome-disks ;;
-  "Software update") exec foot -e sh -c 'sudo apt update && sudo apt full-upgrade; echo "Press Enter to close"; read -r _' ;;
-  "Virus scan") exec lumen-scan ;;
-  "Mac support") exec lumen-mac-setup ;;
-  Security) exec lumen-security ;;
-esac
+#!/usr/bin/python3
+import os, shutil, subprocess, gi
+gi.require_version("Gtk", "3.0")
+from gi.repository import Gtk, GLib
+GLib.set_prgname("lumen-settings")
+
+def run(*cmd):
+    subprocess.Popen(cmd)
+
+def row(label, widget):
+    box = Gtk.Box(spacing=16)
+    box.get_style_context().add_class("card")
+    box.pack_start(Gtk.Label(label=label, xalign=0), True, True, 0)
+    widget.set_valign(Gtk.Align.CENTER)
+    box.pack_end(widget, False, False, 0)
+    return box
+
+def action(label, text, *cmd):
+    button = Gtk.Button(label=text)
+    button.connect("clicked", lambda _: run(*cmd))
+    return row(label, button)
+
+try:
+    light = open(os.path.expanduser("~/.config/lumen/mode")).read().strip() == "light"
+except OSError:
+    light = False
+dark = Gtk.Switch(active=not light)
+dark.connect("notify::active", lambda s, _: run("lumen-theme", "dark" if s.get_active() else "light"))
+wallpaper = Gtk.FileChooserButton(title="Choose a wallpaper")
+images = Gtk.FileFilter()
+images.add_pixbuf_formats()
+wallpaper.set_filter(images)
+wallpaper.connect("file-set", lambda w: run("lumen-theme", "wallpaper", w.get_filename()))
+volume = Gtk.Scale.new_with_range(Gtk.Orientation.HORIZONTAL, 0, 100, 5)
+volume.set_size_request(220, -1)
+try:
+    volume.set_value(100 * float(subprocess.check_output(["wpctl", "get-volume", "@DEFAULT_AUDIO_SINK@"]).split()[1]))
+except (OSError, subprocess.CalledProcessError, IndexError, ValueError):
+    volume.set_value(50)
+volume.connect("value-changed", lambda s: run("wpctl", "set-volume", "@DEFAULT_AUDIO_SINK@", f"{s.get_value() / 100:.2f}"))
+memory = subprocess.check_output(["free", "-h"], text=True).splitlines()[1].split()
+disk = shutil.disk_usage("/")
+
+pages = {
+    "Appearance": [row("Dark mode", dark), row("Wallpaper", wallpaper)],
+    "Network": [action("Wi-Fi and wired", "Open", "foot", "-e", "nmtui")],
+    "Sound": [row("Volume", volume), action("Devices", "Open", "pavucontrol")],
+    "Displays": [action("Resolution and layout", "Open", "wdisplays")],
+    "Security": [action("Fingerprint, face, password, firewall", "Manage", "lumen-security"),
+                 action("Virus scan", "Scan now", "lumen-scan")],
+    "Software": [action("System updates", "Update", "foot", "-e", "sh", "-c", "sudo apt update && sudo apt full-upgrade; read -r _"),
+                 action("Mac support (experimental)", "Set up", "lumen-mac-setup")],
+    "About": [row("Lumen OS", Gtk.Label(label="0.3, Debian 13 base")),
+              row("Memory in use", Gtk.Label(label=f"{memory[2]} of {memory[1]}")),
+              row("Disk used", Gtk.Label(label=f"{disk.used / 1e9:.1f} of {disk.total / 1e9:.1f} GB"))],
+}
+window = Gtk.Window(title="Settings")
+window.set_default_size(780, 500)
+window.connect("destroy", Gtk.main_quit)
+stack = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE)
+for name, rows in pages.items():
+    page = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=12, margin=28)
+    title = Gtk.Label(label=name, xalign=0)
+    title.get_style_context().add_class("title")
+    page.add(title)
+    for item in rows:
+        page.add(item)
+    stack.add_titled(page, name, name)
+sidebar = Gtk.StackSidebar(stack=stack)
+sidebar.set_size_request(190, -1)
+layout = Gtk.Box()
+layout.add(sidebar)
+layout.pack_start(stack, True, True, 0)
+window.add(layout)
+window.show_all()
+Gtk.main()

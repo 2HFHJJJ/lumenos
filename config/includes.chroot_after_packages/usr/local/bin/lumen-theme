@@ -1,0 +1,15 @@
+#!/bin/sh
+d="$HOME/.config"; mkdir -p "$d/lumen"
+case $1 in
+  dark|light)
+    cp "/usr/share/lumen/$1.css" "$d/waybar/theme.css"
+    cp "/usr/share/lumen/$1.css" "$d/gtk-3.0/theme.css"
+    echo "$1" > "$d/lumen/mode"
+    gsettings set org.gnome.desktop.interface gtk-theme "$([ "$1" = dark ] && echo Arc-Dark || echo Arc)"
+    gsettings set org.gnome.desktop.interface color-scheme "prefer-$1"
+    pkill -USR2 -x waybar ;;
+  wallpaper) echo "$2" > "$d/lumen/wallpaper" ;;
+esac
+w=$(cat "$d/lumen/wallpaper" 2>/dev/null || echo /usr/share/backgrounds/lumen.svg)
+pkill -x swaybg
+swaybg -i "$w" -m fill >/dev/null 2>&1 &

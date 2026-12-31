@@ -1,5 +1,5 @@
 #!/bin/sh
-[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -e env LUMEN_IN_TERM=1 "$0"
+[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -T "Lumen" -e env LUMEN_IN_TERM=1 "$0"
 face() {
   if ! command -v irlume >/dev/null; then
     echo "Face unlock uses irlume, a third-party add-on. It is for convenience."

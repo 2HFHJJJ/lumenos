@@ -1,6 +1,6 @@
 #!/bin/sh
 t=${1:-$HOME}
-[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -e env LUMEN_IN_TERM=1 "$0" "$t"
+[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -T "Lumen" -e env LUMEN_IN_TERM=1 "$0" "$t"
 q="$HOME/Quarantine"; mkdir -p "$q"
 echo "Scanning $t. This takes a while."
 clamscan -r -i --max-filesize=2000M --max-scansize=2000M --move="$q" --exclude-dir="^$q" "$t"

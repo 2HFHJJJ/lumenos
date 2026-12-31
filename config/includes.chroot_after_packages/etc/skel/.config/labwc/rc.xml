@@ -1,7 +1,7 @@
 <?xml version="1.0"?>
 <labwc_config>
   <core><gap>8</gap></core>
-  <theme><cornerRadius>10</cornerRadius><titlebar><layout>close,iconify,max:</layout></titlebar><font name="Inter" size="11"/></theme>
+  <theme><name>Lumen</name><cornerRadius>10</cornerRadius><titlebar><layout>close,iconify,max:</layout></titlebar><font name="Inter" size="11"/></theme>
   <keyboard>
     <default/>
     <keybind key="W-space"><action name="Execute" command="fuzzel"/></keybind>

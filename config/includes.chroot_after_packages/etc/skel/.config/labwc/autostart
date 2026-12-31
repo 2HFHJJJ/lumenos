@@ -1,7 +1,6 @@
-gsettings set org.gnome.desktop.interface gtk-theme Arc
+lumen-theme "$(cat ~/.config/lumen/mode 2>/dev/null || echo dark)"
 gsettings set org.gnome.desktop.interface icon-theme Papirus
 gsettings set org.gnome.desktop.interface font-name 'Inter 10'
-swaybg -i /usr/share/backgrounds/lumen.svg -m fill &
 waybar &
 mako &
 nm-applet --indicator &

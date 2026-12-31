@@ -1,6 +1,6 @@
 #!/bin/sh
 # Experimental Mac support (Darling), installed from a nightly build.
-[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -e env LUMEN_IN_TERM=1 "$0"
+[ -n "${LUMEN_IN_TERM:-}" ] || exec foot -T "Lumen" -e env LUMEN_IN_TERM=1 "$0"
 pause() { echo "Press Enter to close"; read -r _; }
 mkdir -p "$HOME/Downloads"; cd "$HOME/Downloads" || exit 1
 m=$(ls darling-*-macho.tar.xz 2>/dev/null | tail -n 1); b=${m%-macho.tar.xz}
